@@ -125,6 +125,40 @@ Example:
 
 Keep it readable — a bold summary line plus a few bullets is plenty; don't over-format.
 
+### Images in rich-text fields (e.g. a screenshot in Description)
+
+A `multi_text` field can hold images. Two steps: upload the file, then put a Markdown image in the field text. Verified on create **and** update, and in the web UI (CLI 1.0.28, 2026-12-23).
+
+**1. Upload** with `--resource-type 16` (rich-text field image) and the field's key:
+
+```bash
+# card exists → scope by id (preferred)
+meegle attachment +upload ./screen.png --resource-type 16 \
+  --project-key <PK> --work-item-id <ID> --field-key description --format json
+# card not created yet → scope by type instead
+meegle attachment +upload ./screen.png --resource-type 16 \
+  --project-key <PK> --work-item-type <TYPE> --field-key description --format json
+```
+
+It returns `file_url` and `file_token`. Use `file_url` exactly as returned — never build the URL by hand. Check the local file exists first; never swap in another file.
+
+**2. Embed** `file_url` in the field text, on its own paragraph (blank line before it):
+
+```
+**Summary line.**\n- point A\n\n![screen](<file_url>)
+```
+
+- Width (optional): put `<!-- image:{"width":320} -->` right after the `)` with **no space**. The number is pixels, a JSON number (not `"320"`). Without it the image shows at its own size.
+- No `<!-- file_token -->` comment is needed in a field. (Comments still use the one-line form in the self-heal table below, with `--resource-type 14`.)
+- The server adds `<!-- image:{"uuid":"…"} -->` after each image when you read the field back, and makes a new uuid on every write. Leave those comments in; don't compare uuids.
+- Don't rely on the alt text — it can come back empty.
+
+**Adding an image to a card that already has a description:** `workitem update` **replaces** the whole field. Read the current value first (`workitem get --fields description`), append to it, write the whole thing back. Existing images survive this round trip.
+
+**Verify:** read the field back and check each `![…](…)` is there. The image URL needs the user's Meegle sign-in, so plain `curl` fails; to check the bytes use `meegle attachment +download "<file_url>" --project-key <PK> --work-item-id <ID> --output <path>`.
+
+Build the `--fields` JSON with a script (`json.dumps`) when the text holds URLs and `\n` — hand-escaping it is where mistakes happen.
+
 ## Write
 
 ### Create a work item / card

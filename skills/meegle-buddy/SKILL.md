@@ -65,6 +65,7 @@ Figure out what the user wants and load the matching reference file. **Always ma
 | Log time / ลงเวลา / ลง TR | Follow [references/timelog.md](references/timelog.md) |
 | Set estimate / effort / schedule on a card | Follow [references/schedule.md](references/schedule.md) |
 | Check / refresh fields ("เช็ค field", "sync meegle") | Run FULL mode in [references/check-fields.md](references/check-fields.md) |
+| Put an image in a card's description (or another rich-text field) | See "Images in rich-text fields" in [references/cli-reference.md](references/cli-reference.md) |
 | (any of the above) needs a raw meegle command | See [references/cli-reference.md](references/cli-reference.md) |
 | Write a spec / PRD and open its parent card | Use the **`to-meegle-spec`** skill (same package) |
 | Break a spec into task cards | Use the **`to-meegle-tickets`** skill (same package) |

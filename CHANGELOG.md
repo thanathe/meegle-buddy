@@ -19,6 +19,11 @@ Fixes for the skills.sh audit (Gen Agent Trust Hub rated meegle-buddy High Risk)
   bodies are still written in English.
 
 ### Added
+- **Images in a card's description.** `cli-reference.md` has a new section "Images in rich-text
+  fields": upload with `attachment +upload --resource-type 16 --field-key <field>`, then embed
+  `![alt](<file_url>)` in the field text (optional `<!-- image:{"width":N} -->`). Works at create
+  and on update; update replaces the whole field, so read, append, write back. `create-card.md`
+  and the routing table in `SKILL.md` point to it.
 - **`figma-to-meegle`** skill — opens a task from a Figma link. `scripts/figma_capture.py` splits
   the link into screens and exports **one PNG per screen** (never one combined shot). It reads
   the designer's text notes, stickies and note-named layers, and ties each to its nearest screen.
